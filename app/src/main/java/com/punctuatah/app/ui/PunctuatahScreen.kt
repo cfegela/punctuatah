@@ -43,6 +43,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -323,11 +324,23 @@ private fun PlayScreenContent(
     onReplay: () -> Unit,
     onRequestGiveUp: () -> Unit
 ) {
+    val scrollState = rememberScrollState()
+
+    // Always start at the top when opening a new story, replaying, or revealing answers after giving up
+    LaunchedEffect(state.puzzle.definition.id, state.roundStartMs) {
+        scrollState.scrollTo(0)
+    }
+    LaunchedEffect(state.gaveUp) {
+        if (state.gaveUp) {
+            scrollState.animateScrollTo(0)
+        }
+    }
+
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scrollState)
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {

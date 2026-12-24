@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -40,6 +41,7 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -78,6 +80,12 @@ fun ArchiveScreen(
     }
     val todayFiltered = filtered.filter { it.definition.id in dailyIds }
     val classicFiltered = filtered.filter { it.definition.id !in dailyIds }
+    val listState = rememberLazyListState()
+
+    // Reset archive scroll to top when changing category filter or refreshing live stories
+    LaunchedEffect(selectedCategory, dailyEdition.firstOrNull()?.definition?.id) {
+        listState.scrollToItem(0)
+    }
 
     Column(modifier = modifier.fillMaxSize()) {
         // Header with refresh news button
@@ -156,6 +164,7 @@ fun ArchiveScreen(
         }
 
         LazyColumn(
+            state = listState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
