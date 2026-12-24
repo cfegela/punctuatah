@@ -235,9 +235,9 @@ private fun PunctuatahTopBar(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "?!",
+                        text = ";",
                         color = PunctuatahColors.BrandBlue,
-                        fontSize = 16.sp,
+                        fontSize = 20.sp,
                         fontWeight = FontWeight.Black
                     )
                 }
