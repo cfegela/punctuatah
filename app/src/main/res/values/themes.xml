@@ -1,6 +1,0 @@
-<resources>
-    <style name="Theme.Punctuatah" parent="android:Theme.Material.NoActionBar">
-        <item name="android:statusBarColor">#FF000011</item>
-        <item name="android:navigationBarColor">#FF000011</item>
-    </style>
-</resources>
