@@ -57,7 +57,7 @@ const write = (key: string, value: unknown) => {
   }
 };
 
-export const localDate = (d = new Date()) =>
+const localDate = (d = new Date()) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 const daysBetween = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);

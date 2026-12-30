@@ -15,8 +15,8 @@ import { ERROR_TYPES, type CompiledPuzzle, type Edition, type NewsCategory, type
 import * as store from './store';
 
 export type Tab = 'play' | 'archive' | 'stats';
-export type Phase = 'playing' | 'bonus' | 'summary';
-export type FeedbackKind = 'success' | 'error' | 'info';
+type Phase = 'playing' | 'bonus' | 'summary';
+type FeedbackKind = 'success' | 'error' | 'info';
 
 export interface Feedback {
   title: string;
@@ -30,7 +30,6 @@ export interface GameState {
   tab: Tab;
   dailyEdition: CompiledPuzzle[];
   editionDate: string | null;
-  editionModel: string | null;
   allPuzzles: CompiledPuzzle[];
   liveLoaded: boolean;
   refreshing: boolean;
@@ -94,7 +93,6 @@ function initialState(): GameState {
     tab: 'play',
     dailyEdition: daily,
     editionDate: fresh.length ? cached!.date : null,
-    editionModel: fresh.length ? cached!.model : null,
     allPuzzles: merge(daily, curatedPuzzles()),
     liveLoaded: fresh.length > 0,
     refreshing: false,
@@ -187,7 +185,6 @@ export function useGame() {
           return {
             dailyEdition: daily,
             editionDate: edition.date,
-            editionModel: edition.model,
             allPuzzles: merge(daily, curatedPuzzles()),
             liveLoaded: true,
             refreshing: false,

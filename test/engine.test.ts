@@ -83,22 +83,19 @@ describe('AI brief validation', () => {
   };
 
   it('accepts a well-formed brief and shuffles the correct answer in', () => {
-    const brief = validateBrief(good, 'fallback', 'seed')!;
-    expect(brief).not.toBeNull();
+    const brief = validateBrief(good, 'seed');
+    if (typeof brief === 'string') throw new Error(brief);
     expect(brief.bonusQuestion.options[brief.bonusQuestion.correctIndex]).toBe('They fear the rules could push up consumer prices');
     expect(tokenize(brief.summary).length).toBeGreaterThan(85);
   });
 
   it('rejects summaries that are too short or questions with duplicate options', () => {
-    expect(validateBrief({ ...good, summary: 'Too short.' }, 'f', 's')).toBeNull();
+    expect(validateBrief({ ...good, summary: 'Too short.' }, 's')).toBe('summary has 2 words');
     expect(
-      validateBrief({ ...good, question: { ...good.question, distractors: [good.question.correct, 'x y z'] } }, 'f', 's'),
-    ).toBeNull();
+      validateBrief({ ...good, question: { ...good.question, distractors: [good.question.correct, 'x y z'] } }, 's'),
+    ).toBe('duplicate options');
   });
 
-  it("keeps the publisher's headline", () => {
-    expect(validateBrief(good, 'Original feed headline here', 's')!.headline).toBe('Original feed headline here');
-  });
 });
 
 describe('feed parsing', () => {
