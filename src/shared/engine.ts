@@ -5,8 +5,8 @@ export const STREAK_BONUS_POINTS = 25;
 export const FALSE_POSITIVE_PENALTY = 25;
 export const COMPREHENSION_BONUS_POINTS = 50;
 
-export const MIN_WORDS = 70;
-export const MAX_WORDS = 165;
+const MIN_WORDS = 70;
+const MAX_WORDS = 165;
 
 const LEADING_PUNCT = new Set(['"', '“', '(', '[']);
 const TRAILING_PUNCT = new Set(['.', ',', ';', ':', '!', '?', '"', '”', ')', ']']);

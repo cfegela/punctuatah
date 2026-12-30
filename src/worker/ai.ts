@@ -5,7 +5,6 @@ import { cleanPlainText, trimToWordWindow, wordCount } from './text';
 export const DEFAULT_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 
 export interface AiBrief {
-  headline: string;
   summary: string;
   bonusQuestion: BonusQuestion;
 }
@@ -102,16 +101,11 @@ const tidy = (s: unknown) =>
 const tidyOption = (s: unknown) => tidy(s).replace(/[.;]+$/, '').replace(/^[a-z]/, (c) => c.toUpperCase());
 
 /**
- * Validates a model response; the publisher's headline is always kept (an AI-rewritten
- * headline with a typo would be indistinguishable from a planted error).
+ * Validates (and lightly repairs) a model response. Returns the brief, or the rejection
+ * reason as a string. Only the summary and question come from the model: the publisher's
+ * headline is always kept, since an AI headline typo would look like a planted error.
  */
-export function validateBrief(raw: RawBrief | null, headline: string, seedKey: string): AiBrief | null {
-  const result = checkBrief(raw, headline, seedKey);
-  return typeof result === 'string' ? null : result;
-}
-
-/** Like validateBrief, but returns the rejection reason as a string. */
-export function checkBrief(raw: RawBrief | null, headline: string, seedKey: string): AiBrief | string {
+export function validateBrief(raw: RawBrief | null, seedKey: string): AiBrief | string {
   if (!raw) return 'unparseable response';
   let summary = tidy(raw.summary);
   // Models overshoot the length target; trim to whole sentences rather than discard.
@@ -133,7 +127,6 @@ export function checkBrief(raw: RawBrief | null, headline: string, seedKey: stri
 
   const order = shuffled([0, 1, 2], seededRandom(hashString(`${seedKey}:bonus`)));
   return {
-    headline,
     summary,
     bonusQuestion: { prompt, options: order.map((i) => options[i]), correctIndex: order.indexOf(0) },
   };
@@ -157,7 +150,7 @@ export async function summarizeWithAi(
         max_tokens: 3000,
         temperature: attempt === 0 ? 0.3 : 0.5,
       } as never)) as unknown;
-      const brief = checkBrief(parseResponse(extractOutput(result)), input.headline, input.seedKey);
+      const brief = validateBrief(parseResponse(extractOutput(result)), input.seedKey);
       if (typeof brief !== 'string') return brief;
       console.warn(`Rejected AI brief (${brief}):`, input.headline);
     } catch (err) {

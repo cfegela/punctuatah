@@ -36,7 +36,7 @@ function extractiveBrief(item: FeedItem, articleText: string, takeaways: string[
     options,
     correctIndex: options.findIndex((o) => o.startsWith(correct.slice(0, 40))),
   };
-  return { headline: item.headline, summary, bonusQuestion };
+  return { summary, bonusQuestion };
 }
 
 export async function buildEdition(env: EditionEnv, date: string): Promise<Edition> {
@@ -73,7 +73,7 @@ export async function buildEdition(env: EditionEnv, date: string): Promise<Editi
         const puzzle = buildPuzzle(
           {
             id,
-            headline: brief.headline,
+            headline: item.headline,
             category: category as NewsCategory,
             sourceName: item.sourceName,
             sourceUrl: item.url,
