@@ -14,3 +14,9 @@ app/release
 *.aab
 *.ap_
 *.dex
+
+# Web app
+node_modules
+dist
+.wrangler
+.dev.vars
